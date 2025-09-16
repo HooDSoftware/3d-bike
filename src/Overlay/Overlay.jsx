@@ -180,7 +180,7 @@ export default function Overlay() {
             <img src="/logo.svg" alt="Logo" width='50' height='50' />
             <h2>Suzuki GSX750</h2>
           </div>
-          <p className="copyright">All rights reserved © 2025 by Unfor</p>
+          <p className="copyright">All rights reserved © 2025 by Unfor Dev</p>
 
 
           {/* <h3>Ride with power</h3>

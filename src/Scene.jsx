@@ -16,6 +16,7 @@ function Scene() {
   return (
     <Canvas shadows
       camera={{ position: [0, 0, 4] }}
+      
     >
       <fogExp2 attach="fog" args={['green', 0.05]} />
       {/* <color args={['#222222']} attach="background" /> */}
@@ -45,7 +46,7 @@ function Scene() {
             <ringGeometry args={[0.9, 1, 4, 1]} />
             <MeshReflectorMaterial
               blur={[100, 100]}
-              resolution={2048}
+              resolution={1000}
               mixStrength={400}
               roughness={0.1}
               depthScale={2.2}
@@ -77,7 +78,7 @@ function Scene() {
             <planeGeometry args={[500, 500]} />
             <MeshReflectorMaterial
               blur={[100, 100]}
-              resolution={2048}
+              resolution={1000}
               mixBlur={0.6}
               mixStrength={400}
               roughness={0.8}
