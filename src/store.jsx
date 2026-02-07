@@ -12,7 +12,6 @@ const state = proxy({
     '#85C1E9', // Blu Caelum (Light Sky Blue)
   ],
   selectedColor: '#85C1E9',
-  isMobile: window.innerWidth < 768
 })
 
 export { state }

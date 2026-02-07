@@ -34,7 +34,7 @@ export default function Particles({ particlesCount = 50 }) {
       uniforms: {
         size: { value: 7 },
         scale: { value: 100 },
-        color: { value: new THREE.Color('blue') }
+        color: { value: new THREE.Color('#86c6f0') }
       },
       vertexShader: THREE.ShaderLib.points.vertexShader,
       fragmentShader: `

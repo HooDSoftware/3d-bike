@@ -1,5 +1,5 @@
-import React, { useRef, useMemo } from 'react'
-import { useFrame, useThree } from '@react-three/fiber'
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 
 export default function TransitionMaterialFree(props) {

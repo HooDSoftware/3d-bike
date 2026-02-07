@@ -1,8 +1,8 @@
 {
   "name": "3d-bike",
   "version": "1.0.0",
-  "description": "",
-  "keywords": [],
+  "description": "Suzuki GSX 750 - Interactive 3D motorcycle showcase",
+  "keywords": ["3d", "bike", "suzuki", "three.js", "react"],
   "main": "src/index.js",
   "dependencies": {
     "@gsap/react": "2.1.1",
@@ -11,15 +11,17 @@
     "@react-three/postprocessing": "2.16.2",
     "@studio-freight/lenis": "^1.0.42",
     "gsap": "^3.12.5",
-    "leva": "^0.10.0",
     "maath": "0.10.8",
     "noisejs": "2.1.0",
-    "postprocessing": "6.36.2",
+    "postprocessing": "6.38.2",
+    "r3f-perf": "^7.2.3",
     "react": "18.0.0",
     "react-dom": "18.0.0",
     "react-scripts": "5.0.0",
     "three": "0.168.0",
-    "valtio": "^2.1.7",
+    "valtio": "^2.1.7"
+  },
+  "devDependencies": {
     "vercel": "^48.0.0"
   },
   "scripts": {

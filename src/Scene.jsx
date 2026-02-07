@@ -1,102 +1,84 @@
-import React, { useRef, Suspense } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Suspense } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
 import './styles.css'
-import { Billboard, Capsule, Environment, Float, Lightformer, MeshTransmissionMaterial, Text, Grid, OrbitControls, MeshReflectorMaterial } from '@react-three/drei'
+import { Environment, Stars, MeshReflectorMaterial } from '@react-three/drei'
 import Particles from './Particles'
-import { Bloom, DepthOfField, EffectComposer, HueSaturation, Vignette, Glitch } from '@react-three/postprocessing'
 import CameraAnimation from './CameraAnimation'
 import Effects from './Effects'
-import Modell from './Model'
+import Modell from './Model1'
 import { useSnapshot } from 'valtio'
 import { state } from './store'
 
+function ResponsiveScene({ selectedColor }) {
+  const { viewport } = useThree()
+  const isMobile = viewport.width < 6
+  const isTablet = viewport.width < 9
+
+  const groupScale = isMobile ? 0.67 : isTablet ? 0.83 : 1
+  const offsetY = isMobile ? -0.55 : isTablet ? -0.15 : 0
+
+  return (
+    <group scale={groupScale} position-y={offsetY}>
+      <Modell transitionColor={selectedColor} castShadow scale={3} position={[0, -2.43, 0]} rotation={[0, 0, 0]} />
+
+      <mesh receiveShadow scale={5.5} position={[0.5, -2.399, 0.5]} rotation={[-Math.PI / 2, 0, Math.PI / 2.5]}>
+        <ringGeometry args={[0.9, 1, 4, 1]} />
+        <meshBasicMaterial color="#2d5363" />
+      </mesh>
+
+      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.4, -1]}>
+        <planeGeometry args={[55, 55]} />
+        <MeshReflectorMaterial
+          blur={[100, 100]}
+          resolution={512}
+          mixBlur={0.9}
+          mixStrength={300}
+          roughness={0.8}
+          depthScale={2.2}
+          minDepthThreshold={1.4}
+          maxDepthThreshold={1.4}
+          color="#101010"
+          metalness={1}
+        />
+      </mesh>
+    </group>
+  )
+}
 
 function Scene() {
   const { selectedColor } = useSnapshot(state)
   return (
-    <Canvas shadows
-      camera={{ position: [0, 0, 4] }}
-      
-    >
-      <fogExp2 attach="fog" args={['green', 0.05]} />
-      {/* <color args={['#222222']} attach="background" /> */}
-      <color attach="background" args={['green']} />
-      
+    <Canvas shadows camera={{ position: [0, 0, 4] }} gl={{ antialias: true, powerPreference: 'high-performance' }} dpr={[1, 1.5]}>
+      <fogExp2 attach="fog" args={['#004662', 0.05]} />
+      <color attach="background" args={['#004662']} />
+
       <Suspense fallback={null}>
+        <ResponsiveScene selectedColor={selectedColor} />
 
-          <Modell transitionColor={selectedColor} castShadow receiveShadow scale={3} position={[0, -2.43, 0]} rotation={[0, 0, 0]} />
+        <Stars
+          radius={80}
+          depth={60}
+          count={1500}
+          factor={3}
+          saturation={0}
+          fade
+          speed={0.5}
+        />
 
-          <Environment resolution={512}>
-            {/* Ceiling */}
-            <Lightformer intensity={2} rotation-x={Math.PI / 2} position={[0, 4, -9]} scale={[10, 1, 1]} />
-            <Lightformer intensity={2} rotation-x={Math.PI / 2} position={[0, 4, -6]} scale={[10, 1, 1]} />
-            <Lightformer intensity={2} rotation-x={Math.PI / 2} position={[0, 4, -3]} scale={[10, 1, 1]} />
-            <Lightformer intensity={1} rotation-x={Math.PI / 2} position={[0, 4, 0]} scale={[10, 1, 1]} />
-            <Lightformer intensity={2} rotation-x={Math.PI / 2} position={[0, 4, 3]} scale={[10, 1, 1]} />
-            <Lightformer intensity={2} rotation-x={Math.PI / 2} position={[0, 4, 6]} scale={[10, 1, 1]} />
-            <Lightformer intensity={20} rotation-x={Math.PI / 2} position={[0, 4, 9]} scale={[10, 1, 1]} />
-            {/* Sides */}
-            <Lightformer intensity={20} rotation-y={Math.PI / 2} position={[-50, 2, 0]} scale={[100, 2, 1]} />
-            <Lightformer intensity={2} rotation-y={-Math.PI / 2} position={[50, 2, 0]} scale={[100, 2, 1]} />
-            {/* Key */}
-            <Lightformer form="ring" color="white" intensity={10} scale={2} position={[10, 5, 10]} onUpdate={(self) => self.lookAt(0, 0, 0)} />
-          </Environment>
+        <Environment preset='studio' environmentIntensity={0.2} resolution={50} />
 
-          <mesh castShadow receiveShadow scale={5.5} position={[0.5, -2.399, 0.5]} rotation={[-Math.PI / 2, 0, Math.PI / 2.5]}>
-            <ringGeometry args={[0.9, 1, 4, 1]} />
-            <MeshReflectorMaterial
-              blur={[100, 100]}
-              resolution={1000}
-              mixStrength={400}
-              roughness={0.1}
-              depthScale={2.2}
-              color="#1f1f1f" 
-              metalness={0.1}
-            />
-          </mesh>
+        <directionalLight
+          castShadow
+          position={[5, 10, 10]}
+          intensity={3}
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
 
+        <Particles particlesCount={40} />
 
-          {/* <OrbitControls 
-            onChange={(e) => {
-              const pos = e.target.object.position
-              console.log(pos.x, pos.y, pos.z)
-            }} 
-          /> */}
-
-          <directionalLight
-            castShadow
-            position={[5, 10, 5]}
-            intensity={2}
-            shadow-mapSize-width={2048}
-            shadow-mapSize-height={2048}
-          />
-
-          {/* <Environment preset="night" /> */}
-          <Particles particlesCount={50} />
-
-          <mesh castShadow receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.4, -1]}>
-            <planeGeometry args={[500, 500]} />
-            <MeshReflectorMaterial
-              blur={[100, 100]}
-              resolution={1000}
-              mixBlur={0.6}
-              mixStrength={400}
-              roughness={0.8}
-              depthScale={2.2}
-              minDepthThreshold={1.4}
-              maxDepthThreshold={1.4}
-              color="#101010"
-              metalness={1}
-            />
-          </mesh>
-          <hemisphereLight intensity={1} />
-
-        {/* <EffectComposer disableNormalPass>
-          <Bloom luminanceThreshold={0} mipmapBlur luminanceSmoothing={0.0} intensity={1} />
-          <DepthOfField target={[0, 0, 13]} focalLength={0.3} bokehScale={15} height={700} />
-        </EffectComposer> */}
+        <hemisphereLight intensity={1.2} />
         <Effects />
-
         <CameraAnimation />
       </Suspense>
     </Canvas>
@@ -104,4 +86,3 @@ function Scene() {
 }
 
 export default Scene
-

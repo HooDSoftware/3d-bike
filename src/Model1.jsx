@@ -1,11 +1,11 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { useGLTF } from '@react-three/drei'
 import TransitionMaterialFree from './MeshTransitionMaterialFree/MeshTransitionMaterialFree'
 
-export default function Model({ transitionColor }, props) {
-  const { nodes, materials } = useGLTF('/bike.glb')
+export default function Model({ transitionColor, ...props }) {
+  const { nodes, materials } = useGLTF('/bike1.glb')
   return (
-    <group {...props} dispose={null} scale={3} position={[0, -2.43, 0]} rotation={[0, 0, 0]}>
+    <group {...props} dispose={null}>
       <group name="Scene">
         <group name="Sketchfab_model" rotation={[-Math.PI / 2, 0, -Math.PI]}>
           <group name="root">
@@ -17,9 +17,7 @@ export default function Model({ transitionColor }, props) {
                 <mesh
                   name="Object_38"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_38.geometry}
-                  // material={materials['Car_Paint_-_Red.001']}
                 >
                   <TransitionMaterialFree
                     roughness={0.25}
@@ -32,22 +30,17 @@ export default function Model({ transitionColor }, props) {
                 </mesh>
                 <mesh
                   name="Object_39"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_39.geometry}
                   material={materials.renan__spec}
                 />
                 <mesh
                   name="Object_40"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_40.geometry}
                   material={materials.Roue}
                 />
                 <mesh
                   name="Object_41"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_41.geometry}
                   material={materials['Material.001']}
                 />
@@ -55,8 +48,6 @@ export default function Model({ transitionColor }, props) {
               <group name="Srad750002_4" position={[0, 0.52, -0.051]} rotation={[1.555, 0, 0]}>
                 <mesh
                   name="Object_43"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_43.geometry}
                   material={materials['Material.005']}
                 />
@@ -65,9 +56,7 @@ export default function Model({ transitionColor }, props) {
                 <mesh
                   name="Object_45"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_45.geometry}
-                  // material={materials['Car_Paint_-_Red.001']}
                 >
                   <TransitionMaterialFree
                     roughness={0.25}
@@ -80,22 +69,17 @@ export default function Model({ transitionColor }, props) {
                 </mesh>
                 <mesh
                   name="Object_46"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_46.geometry}
                   material={materials.renan__spec}
                 />
                 <mesh
                   name="Object_47"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_47.geometry}
                   material={materials.Roue}
                 />
                 <mesh
                   name="Object_48"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_48.geometry}
                   material={materials['Material.001']}
                 />
@@ -104,9 +88,7 @@ export default function Model({ transitionColor }, props) {
                 <mesh
                   name="Object_50"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_50.geometry}
-                  // material={materials['Car_Paint_-_Red.001']}
                 >
                   <TransitionMaterialFree
                     roughness={0.25}
@@ -119,57 +101,41 @@ export default function Model({ transitionColor }, props) {
                 </mesh>
                 <mesh
                   name="Object_51"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_51.geometry}
                   material={materials.renan__spec}
                 />
                 <mesh
                   name="Object_52"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_52.geometry}
                   material={materials.aluminium__spec}
                 />
                 <mesh
                   name="Object_53"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_53.geometry}
                   material={materials.Matte__FFCCCCCC__env_50}
                 />
                 <mesh
                   name="Object_54"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_54.geometry}
                   material={materials.branco__spec}
                 />
                 <mesh
                   name="Object_55"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_55.geometry}
                   material={materials.Matte__FFFFF2C6__spec}
                 />
                 <mesh
                   name="Object_56"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_56.geometry}
                   material={materials.Matte__FFAAAAAA__env_11_spec}
                 />
                 <mesh
                   name="Object_57"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_57.geometry}
                   material={materials.Matte__FF8C0000__spec}
                 />
                 <mesh
                   name="Object_58"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_58.geometry}
                   material={materials['Material.001']}
                 />
@@ -177,217 +143,163 @@ export default function Model({ transitionColor }, props) {
               <group name="Srad750_1" position={[0, 0.52, -0.051]} rotation={[1.555, 0, 0]}>
                 <mesh
                   name="Object_10"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_10.geometry}
                   material={materials.Matte__FFFF3C00__spec_RR}
                 />
                 <mesh
                   name="Object_11"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_11.geometry}
-                  material={materials.Matte__FFFFFFFF}
+                  // material={materials.Matte__FFFFFFFF}
                 />
                 <mesh
                   name="Object_12"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_12.geometry}
                   material={materials.Matte__FFCCCCCC}
                 />
                 <mesh
                   name="Object_13"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_13.geometry}
                   material={materials.aluminium__spec}
                 />
                 <mesh
                   name="Object_14"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_14.geometry}
                   material={materials.renan}
                 />
                 <mesh
                   name="Object_15"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_15.geometry}
-                  material={materials.metalpipegold__spec}
+                  material={materials.branco__spec}
                 />
                 <mesh
                   name="Object_16"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_16.geometry}
                   material={materials.fronts__spec}
                 />
                 <mesh
                   name="Object_17"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_17.geometry}
                   material={materials.Matte__FFCCCCCC__env_50}
                 />
                 <mesh
                   name="Object_18"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_18.geometry}
-                  material={materials.dourado__spec}
+                  material={materials.branco__spec}
                 />
                 <mesh
                   name="Object_19"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_19.geometry}
                   material={materials.Matte__FFFF0000}
                 />
                 <mesh
                   name="Object_20"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_20.geometry}
                   material={materials.Matte__FF0000FF}
                 />
                 <mesh
                   name="Object_21"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_21.geometry}
                   material={materials.Matte__FFFFFF00}
                 />
                 <mesh
                   name="Object_22"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_22.geometry}
                   material={materials.Matte__FF00FF00}
                 />
                 <mesh
                   name="Object_23"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_23.geometry}
                   material={materials.Matte__FFFF6666}
                 />
                 <mesh
                   name="Object_24"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_24.geometry}
-                  // material={materials.Matte__57CCCCCC__trans}
                 >
-                  <meshStandardMaterial color="red" emissive="white" emissiveIntensity={ 5 }
-                    roughness={0.1}       // Biroz yaltiroq
-                    metalness={0.1}       // Metallga yaqin effekt
-                    />
+                  <meshStandardMaterial
+                    color="red"
+                    emissive="white"
+                    emissiveIntensity={5}
+                    roughness={0.1}
+                    metalness={0.1}
+                  />
                 </mesh>
                 <mesh
                   name="Object_25"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_25.geometry}
                   material={materials.Matte__6BFFFFFF__prim_spec_trans}
-                >
-                </mesh>
+                />
                 <mesh
                   name="Object_255"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_255.geometry}
-                  // material={materials.Matte__6BFFFFFF__prim_spec_trans}
                 >
-                  <meshStandardMaterial color="red" emissive="white" emissiveIntensity={ 3 }
-                    roughness={0.1}       // Biroz yaltiroq
-                    metalness={0.1}       // Metallga yaqin effekt
+                  <meshStandardMaterial
+                    color="red"
+                    emissive="white"
+                    emissiveIntensity={3}
+                    roughness={0.1}
+                    metalness={0.1}
                   />
                 </mesh>
                 <mesh
                   name="Object_26"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_26.geometry}
                   material={materials.branco__spec}
                 />
                 <mesh
                   name="Object_27"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_27.geometry}
                   material={materials.Matte__662F2F2F__spec_trans}
                 />
                 <mesh
                   name="Object_28"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_28.geometry}
                   material={materials.Matte__FF292929}
                 />
                 <mesh
                   name="Object_29"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_29.geometry}
                   material={materials.Matte__FFB90000}
                 />
                 <mesh
                   name="Object_30"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_30.geometry}
-                  material={materials.Matte__FFAAAAAA__env_29_spec}
+                  material={materials.branco__spec}
                 />
                 <mesh
                   name="Object_31"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_31.geometry}
                   material={materials.Matte__FFFFF2C6__spec}
                 />
                 <mesh
                   name="Object_32"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_32.geometry}
                   material={materials.Motor}
                 />
                 <mesh
                   name="Object_33"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_33.geometry}
                   material={materials.Echape}
                 />
                 <mesh
                   name="Object_34"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_34.geometry}
-                  material={materials['Material.004']}
+                  // material={materials['Material.004']}
                 />
                 <mesh
                   name="Object_35"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_35.geometry}
                   material={materials['Material.002']}
                 />
                 <mesh
                   name="Object_36"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_36.geometry}
                   material={materials['Material.003']}
                 />
                 <mesh
                   name="Object_4"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_4.geometry}
-                  // material={materials['Car_Paint_-_Red.001']}
                 >
                   <TransitionMaterialFree
                     roughness={0.25}
@@ -401,9 +313,7 @@ export default function Model({ transitionColor }, props) {
                 <mesh
                   name="Object_5"
                   castShadow
-                  receiveShadow
                   geometry={nodes.Object_5.geometry}
-                  // material={materials['Car_Paint_-_Black']}
                 >
                   <TransitionMaterialFree
                     roughness={0.25}
@@ -416,31 +326,23 @@ export default function Model({ transitionColor }, props) {
                 </mesh>
                 <mesh
                   name="Object_6"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_6.geometry}
                   material={materials.renan__spec}
                 />
                 <mesh
                   name="Object_7"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_7.geometry}
                   material={materials.Matte__FF00FFC8__spec_FR}
                 />
                 <mesh
                   name="Object_8"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_8.geometry}
                   material={materials.Matte__FFCCCCCC__spec}
                 />
                 <mesh
                   name="Object_9"
-                  castShadow
-                  receiveShadow
                   geometry={nodes.Object_9.geometry}
-                  material={materials.Matte__FFFFFFFF__env_6_spec}
+                  material={materials.branco__spec}
                 />
               </group>
             </group>
@@ -451,4 +353,4 @@ export default function Model({ transitionColor }, props) {
   )
 }
 
-useGLTF.preload('/bike.glb')
+useGLTF.preload('/bike1.glb')
